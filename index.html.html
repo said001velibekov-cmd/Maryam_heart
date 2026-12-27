@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160b1c">
+<title>Для Марьям ❤️</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--pink:#ff5c9a;--rose:#ff9fca;--bg:#160b1c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#48203d 0%,#241126 48%,#100914 100%);font-family:Georgia,'Times New Roman',serif;color:#fff;display:flex;align-items:center;justify-content:center}
+body:before,body:after{content:"";position:fixed;width:250px;height:250px;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none}
+body:before{background:#ff3d8d;top:-100px;left:-80px}body:after{background:#9e4bff;bottom:-120px;right:-70px}
+main{width:min(100%,520px);min-height:100svh;padding:34px 18px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center}
+.eyebrow{font:600 10px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#ffb6d5;opacity:.85;margin-bottom:12px}
+h1{font-size:clamp(34px,9vw,49px);font-weight:normal;margin:0;color:#fff1f7;text-shadow:0 0 25px #ff5c9a66}
+.subtitle{font:13px/1.5 Arial,sans-serif;color:#e8c8d9;margin:10px 0 18px}
+.heart-wrap{width:min(90vw,390px);height:min(88vw,370px);position:relative;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 24px #ff4d9230)}
+#heart{position:relative;width:100%;height:100%}
+.word{position:absolute;transform:translate(-50%,-50%) scale(.78);opacity:0;color:#ffc2dc;font:600 clamp(10px,2.7vw,13px)/1.1 Arial,sans-serif;letter-spacing:.35px;white-space:nowrap;text-shadow:0 0 0 transparent;transition:opacity 1.15s ease,transform 1.15s cubic-bezier(.2,.8,.2,1),color 1s,text-shadow 1s}
+.word.on{opacity:1;transform:translate(-50%,-50%) scale(1);color:#fff4f9;text-shadow:0 0 7px #ff83b8,0 0 18px #ff4f9c,0 0 34px #ff3e91}
+.word.big{font-size:clamp(12px,3.2vw,16px);color:#ffb1d0}
+.center{font:normal clamp(17px,5vw,24px) Georgia,serif;color:#fff;letter-spacing:1px;text-shadow:0 0 12px #ff62a9,0 0 28px #ff4f9c;opacity:0;transition:opacity 1.5s ease}
+.center.on{opacity:1}
+.bottom{margin-top:5px;max-width:320px}
+.message{font-size:20px;line-height:1.45;color:#ffe8f1;min-height:58px;text-shadow:0 0 15px #ff5c9a55}
+.hint{font:11px Arial,sans-serif;letter-spacing:1.5px;color:#cda8bf;margin-top:12px;opacity:.8}
+button{margin-top:19px;border:1px solid #ff8cba88;border-radius:30px;background:#ff5c9a1c;color:#ffeaf3;padding:12px 22px;font:13px Arial,sans-serif;letter-spacing:.5px;backdrop-filter:blur(8px);cursor:pointer}
+button:active{transform:scale(.97)}
+.spark{position:fixed;pointer-events:none;color:#ff9ac4;animation:float 5s linear forwards;opacity:0}
+@keyframes float{0%{transform:translateY(15px) scale(.5);opacity:0}15%{opacity:.7}100%{transform:translateY(-110vh) scale(1.2) rotate(25deg);opacity:0}}
+@media(max-height:700px){main{padding-top:18px;padding-bottom:14px}.heart-wrap{height:min(76vw,290px);width:min(82vw,330px)}.subtitle{margin:6px 0 8px}.message{font-size:17px}.hint{margin-top:6px}button{margin-top:10px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">только для тебя</div>
+  <h1>Марьям ❤️</h1>
+  <div class="subtitle">Есть кое-что, что я хочу тебе показать…</div>
+  <div class="heart-wrap"><div id="heart"><div class="center" id="center">Я люблю тебя</div></div></div>
+  <div class="bottom">
+    <div class="message" id="message">Ты — самое тёплое чувство в моём сердце.</div>
+    <div class="hint">КАЖДОЕ СЛОВО — О ЧЁМ-ТО НАСТОЯЩЕМ</div>
+    <button id="again">Зажечь сердце ещё раз</button>
+  </div>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#160b1c');tg.setBackgroundColor('#160b1c')}catch(e){}}
+const words=[
+ ['нежность',50,8],['улыбка',31,13],['счастье',69,13],['родная',20,24],['любимая',80,24],
+ ['тепло',12,38],['забота',88,38],['моя радость',8,52],['самая',92,52],
+ ['красивая',19,67],['особенная',81,67],['моя душа',31,80],['навсегда',69,80],
+ ['Марьям',50,91,true]
+];
+const heart=document.getElementById('heart'), center=document.getElementById('center'), message=document.getElementById('message');
+let timers=[];
+words.forEach(([w,x,y,big])=>{const el=document.createElement('span');el.className='word'+(big?' big':'');el.textContent=w;el.style.left=x+'%';el.style.top=y+'%';heart.appendChild(el)});
+const lines=['Ты делаешь мои дни светлее.','Мне нравится в тебе всё — даже самые маленькие мелочи.','Я хочу беречь твою улыбку и быть причиной твоего счастья.','Среди миллионов людей моё сердце выбрало тебя.','Я люблю тебя, Марьям. Очень.'];
+function start(){
+ timers.forEach(clearTimeout);timers=[];
+ const els=[...document.querySelectorAll('.word')];els.forEach(e=>e.classList.remove('on'));center.classList.remove('on');
+ message.textContent='Ты — самое тёплое чувство в моём сердце.';
+ els.forEach((el,i)=>timers.push(setTimeout(()=>{el.classList.add('on');if(i===els.length-1)center.classList.add('on')},450+i*430)));
+ lines.forEach((line,i)=>timers.push(setTimeout(()=>message.textContent=line,1100+i*1900)));
+}
+function spark(){const s=document.createElement('div');s.className='spark';s.textContent=Math.random()>.5?'♥':'✦';s.style.left=Math.random()*100+'vw';s.style.bottom='-20px';s.style.fontSize=(10+Math.random()*15)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),5200)}
+setInterval(spark,900);document.getElementById('again').addEventListener('click',start);start();
+</script>
+</body>
+</html>
